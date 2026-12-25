@@ -13,7 +13,7 @@ export const CENTRAL_C_MIDI = 60; // C4，中央 C
 
 const settings = createPitchSettingsDefinition({
   storageKey: 'ear-training:settings:relative-pitch:v1',
-  defaultMinMidi: 36, // C2
+  defaultMinMidi: 48, // C3
   defaultMaxMidi: 84, // C6
 });
 

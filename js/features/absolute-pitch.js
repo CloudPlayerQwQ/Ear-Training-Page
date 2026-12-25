@@ -11,7 +11,7 @@ import {
 
 const settings = createPitchSettingsDefinition({
   storageKey: 'ear-training:settings:absolute-pitch:v1',
-  defaultMinMidi: 36, // C2
+  defaultMinMidi: 48, // C3
   defaultMaxMidi: 84, // C6
 });
 

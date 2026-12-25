@@ -13,7 +13,7 @@ import {
  */
 export function createPitchSettingsDefinition({
   storageKey,
-  defaultMinMidi = 36, // C2
+  defaultMinMidi = 48, // C3
   defaultMaxMidi = 84, // C6
 }) {
   const defaults = Object.freeze({

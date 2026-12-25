@@ -52,20 +52,20 @@ test('音程选项顺序、名称与半音数一一对应', () => {
   assert.equal(intervalOptionForSemitones(13), null);
 });
 
-test('音程训练默认 C2–C6、全部 13 种音程，两个音都不越界', () => {
+test('音程训练默认 C3–C6、全部 13 种音程，两个音都不越界', () => {
   const settings = intervalTrainingFeature.settings.cloneDefaults();
   assert.deepEqual(settings, {
-    minMidi: 36,
+    minMidi: 48,
     maxMidi: 84,
     intervalTypes: allIntervals,
   });
-  assert.equal(countIntervalCandidates(settings), 559); // 49+48+…+37
+  assert.equal(countIntervalCandidates(settings), 403); // 37+36+…+25
 
   const candidates = listIntervalCandidates(settings);
-  assert.equal(candidates.length, 559);
+  assert.equal(candidates.length, 403);
   for (const candidate of candidates) {
-    assert.ok(candidate.firstMidi >= 36 && candidate.firstMidi <= 84);
-    assert.ok(candidate.secondMidi >= 36 && candidate.secondMidi <= 84);
+    assert.ok(candidate.firstMidi >= 48 && candidate.firstMidi <= 84);
+    assert.ok(candidate.secondMidi >= 48 && candidate.secondMidi <= 84);
     assert.ok(candidate.secondMidi >= candidate.firstMidi);
     assert.equal(candidate.secondMidi - candidate.firstMidi, candidate.semitones);
   }
@@ -125,7 +125,7 @@ test('音程设置无可用组合时回退默认设置', () => {
     settings.normalize({ minMidi: 60, maxMidi: 72, intervalTypes: [0, 12] }),
     { minMidi: 60, maxMidi: 72, intervalTypes: [0, 12] },
   );
-  assert.equal(settings.countCandidates(settings.cloneDefaults()), 559);
+  assert.equal(settings.countCandidates(settings.cloneDefaults()), 403);
   assert.equal(settings.normalizeDraft({ minMidi: 60, maxMidi: 60, intervalTypes: [0] }).minMidi, 60);
 });
 

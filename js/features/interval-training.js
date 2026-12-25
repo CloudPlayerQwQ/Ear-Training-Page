@@ -12,7 +12,7 @@ import { formatPitchRange } from './pitch-settings.js';
 
 const settings = createIntervalSettingsDefinition({
   storageKey: 'ear-training:settings:interval-training:v1',
-  defaultMinMidi: 36, // C2
+  defaultMinMidi: 48, // C3
   defaultMaxMidi: 84, // C6
 });
 

@@ -62,16 +62,16 @@ test('设置中移除或当前音域内无法出现的音名不可选', () => {
 });
 
 test('绝对音高每道题自动播放目标音，点击圆圈也重听这个目标音', () => {
-  const rng = sequenceRandom([0, 0.5, 0.999999]);
+  const rng = sequenceRandom([0, 0.33, 0.999999]);
   const session = new QuizSession(absolutePitchFeature, absolutePitchFeature.settings.cloneDefaults(), {
     random: rng,
   });
 
   const low = session.nextRound();
-  assert.deepEqual(low, { targetMidi: 36 });
+  assert.deepEqual(low, { targetMidi: 48 });
   assert.equal(absolutePitchFeature.getCorrectOptionId(low), 'C');
-  assert.equal(absolutePitchFeature.getCorrectAnswerLabel(low), 'C2');
-  const lowNote = { midi: 36, duration: 1, waveform: 'sine' };
+  assert.equal(absolutePitchFeature.getCorrectAnswerLabel(low), 'C3');
+  const lowNote = { midi: 48, duration: 1, waveform: 'sine' };
   assert.deepEqual(absolutePitchFeature.getAutoPlay(low), {
     notes: [lowNote],
     stepIndex: 0,
@@ -85,7 +85,7 @@ test('绝对音高每道题自动播放目标音，点击圆圈也重听这个�
       playback: [lowNote],
     },
   ]);
-  assert.equal(absolutePitchFeature.getRangeLabel(session.settings), 'C2 — C6');
+  assert.equal(absolutePitchFeature.getRangeLabel(session.settings), 'C3 — C6');
 
   const middle = session.nextRound();
   assert.equal(middle.targetMidi, 60);
@@ -100,7 +100,7 @@ test('绝对音高每道题自动播放目标音，点击圆圈也重听这个�
 });
 
 test('相对音高首次自动播放 C4 后接目标音，此后只自动播放目标音；两个圆圈各自重听对应的音', () => {
-  const rng = sequenceRandom([0.6]);
+  const rng = sequenceRandom([0.46]);
   const session = new QuizSession(relativePitchFeature, relativePitchFeature.settings.cloneDefaults(), {
     random: rng,
   });
@@ -137,7 +137,7 @@ test('相对音高首次自动播放 C4 后接目标音，此后只自动播放�
       playback: [targetNote],
     },
   ]);
-  assert.equal(relativePitchFeature.getRangeLabel(session.settings), 'C2 — C6');
+  assert.equal(relativePitchFeature.getRangeLabel(session.settings), 'C3 — C6');
   assert.equal(relativePitchFeature.getCorrectOptionId(question), 'F');
   assert.equal(relativePitchFeature.getCorrectAnswerLabel(question), 'F4');
   assert.equal(
@@ -147,14 +147,14 @@ test('相对音高首次自动播放 C4 后接目标音，此后只自动播放�
 });
 
 test('计分只在第一次作答时更新，正确率按四舍五入显示整数百分比', () => {
-  const rng = sequenceRandom([0, 0.5, 0.999999, 0]);
+  const rng = sequenceRandom([0, 0.33, 0.999999, 0]);
   const session = new QuizSession(absolutePitchFeature, absolutePitchFeature.settings.cloneDefaults(), {
     random: rng,
   });
 
   assert.deepEqual(session.statsSnapshot, { total: 0, correct: 0, accuracy: 0 });
 
-  session.nextRound(); // C2
+  session.nextRound(); // C3
   let result = session.submitAnswer('D');
   assert.equal(result.correct, false);
   assert.equal(result.correctOptionId, 'C');
@@ -179,10 +179,10 @@ test('新设置从下一题生效，不篡改当前题', () => {
     random: () => 0,
   });
   const before = session.nextRound();
-  assert.equal(before.targetMidi, 36);
+  assert.equal(before.targetMidi, 48);
 
   session.updateSettings({ minMidi: 72, maxMidi: 84, pitchClasses: [9] });
-  assert.equal(before.targetMidi, 36);
+  assert.equal(before.targetMidi, 48);
   assert.equal(session.currentQuestion, before);
 
   const after = session.nextRound();

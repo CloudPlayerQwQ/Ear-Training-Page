@@ -25,15 +25,15 @@ test('设置上下限只提供 C0–C8 九个 C 音', () => {
   assert.ok(boundaries.every((pitch) => pitch.pitchClass === 0));
 });
 
-test('两个功能默认都是 C2–C6 且包含全部十二个音名', () => {
+test('两个功能默认都是 C3–C6 且包含全部十二个音名', () => {
   for (const feature of [absolutePitchFeature, relativePitchFeature]) {
     assert.deepEqual(feature.settings.defaults, {
-      minMidi: 36,
+      minMidi: 48,
       maxMidi: 84,
       pitchClasses: allPitchClasses,
     });
-    assert.equal(listCandidateMidis(feature.settings.cloneDefaults()).length, 49);
-    assert.equal(listCandidateMidis(feature.settings.cloneDefaults())[0], 36);
+    assert.equal(listCandidateMidis(feature.settings.cloneDefaults()).length, 37);
+    assert.equal(listCandidateMidis(feature.settings.cloneDefaults())[0], 48);
     assert.equal(listCandidateMidis(feature.settings.cloneDefaults()).at(-1), 84);
   }
 });
@@ -45,7 +45,7 @@ test('两个功能的设置键不同，默认值副本互不共享', () => {
   a.pitchClasses.pop();
   a.minMidi = 100;
   assert.equal(b.pitchClasses.length, 12);
-  assert.equal(b.minMidi, 36);
+  assert.equal(b.minMidi, 48);
   assert.equal(absolutePitchFeature.settings.cloneDefaults().pitchClasses.length, 12);
 });
 
