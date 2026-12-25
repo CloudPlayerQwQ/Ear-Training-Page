@@ -1,0 +1,21 @@
+{
+  "name": "ear-training",
+  "version": "3.1.0",
+  "private": true,
+  "type": "module",
+  "description": "无需构建的视唱练耳练习页：绝对音高、相对音高与音程训练",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ear-training",
+    "music-theory",
+    "web-audio",
+    "vanilla-js"
+  ],
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
