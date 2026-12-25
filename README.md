@@ -8,6 +8,8 @@
 
 ## 运行
 
+在线网页：https://cloudplayerqwq.github.io/Ear-Training-Page/
+
 需要 Node.js 18+ 或任意静态文件服务器，以及支持 Web Audio 的现代浏览器（Chrome、Edge、Safari、Firefox）。
 
 ```bash
